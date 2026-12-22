@@ -26,7 +26,7 @@ trap cleanup EXIT INT TERM
 
 usage() {
   cat <<EOF
-$APP_NAME v$APP_VERSION - Niri + Dux Shell desktop installer and system helper
+$APP_NAME v$APP_VERSION - Custom Niri + Dux Shell dots and ready-to-use setup launcher
 
 Usage:
   ./launcher.sh [options]

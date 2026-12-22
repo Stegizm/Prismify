@@ -11,7 +11,7 @@ ui_banner() {
   printf '%s\n' "  ╔═╗ ╦═╗ ╦ ╔═╗ ╔╦╗ ╦ ╔═╗ ╦ ╦"
   printf '%s\n' "  ╠═╝ ╠╦╝ ║ ╚═╗ ║ ║ ║ ╠═  ╚╦╝"
   printf '%s\n' "  ╩   ╩╚═ ╩ ╚═╝ ╩ ╩ ╩ ╩    ╩${C_RESET}"
-  printf '%s\n' "${C_DIM}  Niri + Dux Shell desktop installer and system helper${C_RESET}"
+  printf '%s\n' "${C_DIM}  Custom Niri + Dux Shell dots • ready-to-use setup launcher${C_RESET}"
   cols=$(tput cols 2>/dev/null || echo 80)
   [[ $cols =~ ^[0-9]+$ ]] || cols=80
   left="Arch • Arch-based distros"

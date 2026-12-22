@@ -1,18 +1,22 @@
 # Prismify
 
-**Prismify** — a Niri + Dux Shell desktop installer and management tool for
-Arch Linux and Arch-based systems, designed to deliver a ready-to-use setup.
+**Prismify** — a custom Niri + Dux Shell dots package with a ready-to-use
+launcher that helps set up and manage the desktop on Arch Linux and Arch-based
+systems.
 
 ![Prismify launcher](assets/screenshot.png)
 
-It is a single-product launcher: it installs the Prismify configuration,
-supporting packages based on the selected preset, a login manager, and the
-hybrid GPU layer. Only the core pieces needed for Prismify were taken from the
+Prismify is a custom dots collection plus a ready-made launcher: it ships a
+curated Niri + Dux Shell configuration, wallpapers, terminal theme, and a
+launcher that helps apply the configuration, add supporting packages based on
+the selected preset, set up a login manager, and configure the hybrid GPU
+layer. Only the core pieces needed for Prismify were taken from the
 DotsWithRice project.
 
 ## Features
 
-- **Niri + Dux Shell** based single-product installation
+- **Custom Niri + Dux Shell dots** — bundled config, wallpapers, plugin, and terminal theme
+- **Ready-to-use setup launcher** — guides configuration and package setup
 - **Preset system** — minimal, daily, gaming, developer, all-in-one, custom
 - **Ownership tracking** — only files placed by Prismify are removed
 - **Backups and rollback** — a backup is taken before every install/removal
@@ -32,7 +36,7 @@ DotsWithRice project.
 | `sudo`, `git`, `curl` | Used during installation |
 | AUR helper | `paru`/`yay`; if missing, `paru-bin` is bootstrapped with confirmation |
 
-## Installation
+## Setup
 
 ```bash
 git clone https://github.com/Stegizm/Prismify.git
@@ -40,13 +44,13 @@ cd Prismify
 ./launcher.sh
 ```
 
-To install the CLI tools system-wide:
+To make the CLI tools available system-wide:
 
 ```bash
 ./launcher.sh --install-tools
 ```
 
-This installs `prismify`, `game-run`, `gpu-doctor`, and `gpu-mode` into
+This places `prismify`, `game-run`, `gpu-doctor`, and `gpu-mode` into
 `/usr/local/bin`.
 
 ## Usage
