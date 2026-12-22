@@ -1,63 +1,63 @@
 # Prismify
 
-**Prismify** — Niri + Dux Shell tabanlı, hazır sistem sunan bir Arch/Arch-based
-masaüstü kurulum ve yönetim aracı.
+**Prismify** — a Niri + Dux Shell desktop installer and management tool for
+Arch Linux and Arch-based systems, designed to deliver a ready-to-use setup.
 
 ![Prismify launcher](assets/screenshot.png)
 
-Tek ürünlü bir launcher'dır: Prismify yapılandırmasını, seçilen preset'e göre
-destekleyici paketleri, giriş yöneticisini ve hibrit GPU katmanını kurar.
-DotsWithRice projesinden yalnızca Prismify için gerekli çekirdek parçalar
-alınmıştır.
+It is a single-product launcher: it installs the Prismify configuration,
+supporting packages based on the selected preset, a login manager, and the
+hybrid GPU layer. Only the core pieces needed for Prismify were taken from the
+DotsWithRice project.
 
-## Özellikler
+## Features
 
-- **Niri + Dux Shell** tabanlı, tek ürün kurulumu
-- **Preset sistemi** — minimal, daily, gaming, developer, all-in-one, custom
-- **Sahiplik takibi** — yalnızca Prismify'ın yerleştirdiği dosyalar kaldırılır
-- **Yedekleme ve rollback** — her kurulum/kaldırma öncesi yedek
-- **Hibrit GPU** — iGPU'da masaüstü, oyunlarda NVIDIA dGPU (PRIME offload),
-  RTD3 güç yönetimi, `envycontrol` ile tam modlar
-- **Güç profilleri** — `power-profiles-daemon`
-- **Niri/Dux QoL paketleri** — Components & QoL menüsünden seçmeli kurulum
-- **CLI/TUI** — saf Bash + ANSI arayüz, harici TUI bağımlılığı yok
-- **Center hazırlığı** — `--json` çıktıları ve tek `prismify` CLI giriş noktası
+- **Niri + Dux Shell** based single-product installation
+- **Preset system** — minimal, daily, gaming, developer, all-in-one, custom
+- **Ownership tracking** — only files placed by Prismify are removed
+- **Backups and rollback** — a backup is taken before every install/removal
+- **Hybrid GPU** — desktop on the iGPU, games on the NVIDIA dGPU (PRIME
+  offload), RTD3 power management, full modes via `envycontrol`
+- **Power profiles** — `power-profiles-daemon`
+- **Niri/Dux QoL packages** — optional installs from the Components & QoL menu
+- **CLI/TUI** — pure Bash + ANSI interface, no external TUI dependencies
+- **Center-ready** — `--json` output and a single `prismify` CLI entry point
 
-## Gereksinimler
+## Requirements
 
-| Gereksinim | Not |
+| Requirement | Notes |
 |---|---|
-| Arch veya `ID_LIKE=arch` | Arch tabanlı dağıtımlar (CachyOS, EndeavourOS vb.) |
-| `x86_64` | 32-bit test edilmedi |
-| `sudo`, `git`, `curl` | Kurulum sırasında kullanılır |
-| AUR helper | `paru`/`yay`; yoksa onayla `paru-bin` kurulur |
+| Arch or `ID_LIKE=arch` | Arch-based distributions (CachyOS, EndeavourOS, etc.) |
+| `x86_64` | 32-bit is untested |
+| `sudo`, `git`, `curl` | Used during installation |
+| AUR helper | `paru`/`yay`; if missing, `paru-bin` is bootstrapped with confirmation |
 
-## Kurulum
+## Installation
 
 ```bash
-git clone <prismify-repo> Prismify
+git clone https://github.com/Stegizm/Prismify.git
 cd Prismify
 ./launcher.sh
 ```
 
-CLI araçlarını sistem geneline kurmak için:
+To install the CLI tools system-wide:
 
 ```bash
 ./launcher.sh --install-tools
 ```
 
-Bu komut `/usr/local/bin` altına `prismify`, `game-run`, `gpu-doctor` ve
-`gpu-mode` yerleştirir.
+This installs `prismify`, `game-run`, `gpu-doctor`, and `gpu-mode` into
+`/usr/local/bin`.
 
-## Kullanım
+## Usage
 
-### Etkileşimli
+### Interactive
 
 ```bash
 ./launcher.sh
 ```
 
-Ana menü:
+Main menu:
 
 ```text
 Install Prismify / Reinstall Prismify
@@ -72,92 +72,93 @@ Backups - restore a previous backup
 Exit
 ```
 
-### Komut satırı
+### Command line
 
-| Komut | Açıklama |
+| Command | Description |
 |---|---|
-| `./launcher.sh --install` | Prismify kur (preset sorar) |
-| `./launcher.sh --install --preset gaming` | Preset ile doğrudan kur |
-| `./launcher.sh --update` | Paketleri ve Prismify yapılandırmasını güncelle |
-| `./launcher.sh --uninstall` | Prismify dosyalarını kaldır |
-| `./launcher.sh --presets` | Preset'leri listele |
-| `./launcher.sh --presets --json` | Preset'leri JSON olarak listele |
-| `./launcher.sh --status` | Durum özeti |
-| `./launcher.sh --status --json` | Durum özeti (JSON) |
-| `./launcher.sh --gpu offload` | Masaüstü iGPU, oyunlar dGPU (önerilen) |
-| `./launcher.sh --gpu nvidia` | Tam NVIDIA modu (envycontrol, reboot) |
-| `./launcher.sh --gpu integrated` | Sadece iGPU modu |
-| `./launcher.sh --gpu hybrid` | Hibrit mod |
-| `./launcher.sh --gpu-doctor` | GPU tanılama |
-| `./launcher.sh --settings` | Ayarlar menüsü |
-| `./launcher.sh --install-tools` | CLI araçlarını kur |
-| `./launcher.sh --rollback[=DIR]` | Yedeği geri yükle |
-| `./launcher.sh --self-test` | Lib/preset/asset doğrulaması |
+| `./launcher.sh --install` | Install Prismify (prompts for a preset) |
+| `./launcher.sh --install --preset gaming` | Install directly with a preset |
+| `./launcher.sh --update` | Update packages and Prismify configuration |
+| `./launcher.sh --uninstall` | Remove Prismify files |
+| `./launcher.sh --presets` | List presets |
+| `./launcher.sh --presets --json` | List presets as JSON |
+| `./launcher.sh --status` | Show status summary |
+| `./launcher.sh --status --json` | Show status summary (JSON) |
+| `./launcher.sh --gpu offload` | Desktop on iGPU, games on dGPU (recommended) |
+| `./launcher.sh --gpu nvidia` | Full NVIDIA mode (envycontrol, reboot) |
+| `./launcher.sh --gpu integrated` | Integrated-only mode |
+| `./launcher.sh --gpu hybrid` | Hybrid mode |
+| `./launcher.sh --gpu-doctor` | GPU diagnostics |
+| `./launcher.sh --settings` | Open the settings menu |
+| `./launcher.sh --install-tools` | Install CLI tools |
+| `./launcher.sh --rollback[=DIR]` | Restore a backup |
+| `./launcher.sh --self-test` | Validate libs, presets, and assets |
 
-Genel bayraklar: `--dry-run`, `-y/--yes`, `--json`, `-h/--help`, `-V/--version`.
+General flags: `--dry-run`, `-y/--yes`, `--json`, `-h/--help`, `-V/--version`.
 
-## Presetler
+## Presets
 
-Preset tanımları `presets/*.preset`, paket listeleri
-`presets/components/*.pkgs` dosyalarındadır.
+Preset definitions live in `presets/*.preset` and package lists in
+`presets/components/*.pkgs`.
 
-| Preset | İçerik |
+| Preset | Contents |
 |---|---|
-| `minimal` | Prismify + Niri + Dux Shell + portaller + greetd (ek paket yok) |
-| `daily` | minimal + PipeWire, NetworkManager, Bluetooth, portaller, fontlar, alacritty |
+| `minimal` | Prismify + Niri + Dux Shell + portals + greetd (no extra packages) |
+| `daily` | minimal + PipeWire, NetworkManager, Bluetooth, portals, fonts, alacritty |
 | `gaming` | daily + Steam, Lutris, Heroic/Faugus, Mangohud, Goverlay, Gamescope, Wine/Proton, 32-bit |
 | `developer` | daily + base-devel, git, neovim, tmux, ripgrep, fd, fzf, jq |
 | `all-in-one` | daily + gaming + developer |
-| `custom` | Her bileşen için tek tek sorar |
+| `custom` | Prompts for each component individually |
 
-Gaming preset'i multilib gerektirir; kapalıysa onayla açılır. CachyOS'e özel
-paketler mevcutsa onlar, aksi halde Arch/AUR yedekleri kullanılır.
+The gaming preset requires multilib; it is enabled with confirmation if
+disabled. CachyOS-specific packages are used when available, otherwise
+Arch/AUR fallbacks are used.
 
-## Giriş yöneticisi
+## Login manager
 
-Mevcut bir görüntü yöneticisi varsa korunur. Yoksa `greetd + tuigreet` kurulur
-ve `/etc/greetd/config.toml` içinde oturum komutu `niri-session` olarak
-yazılır.
+An existing display manager is kept. If none is present, `greetd + tuigreet` is
+installed and the session command in `/etc/greetd/config.toml` is set to
+`niri-session`.
 
-## Prismify yapılandırması
+## Prismify configuration
 
-`dots/prismify/` altında çalışan Prismify yapılandırması ve varsayılan duvar
-kağıtları bulunur:
+The working Prismify configuration and default wallpapers live under
+`dots/prismify/`:
 
-- `dots/prismify/niri/` → `~/.config/niri` (Niri + DMS KDL parçaları)
-- `dots/prismify/dms/` → `~/.config/dms` (DMS ayarları, browser temaları, plugin)
-- `dots/prismify/alacritty/` → `~/.config/alacritty` (terminal ve DMS teması)
+- `dots/prismify/niri/` → `~/.config/niri` (Niri + DMS KDL fragments)
+- `dots/prismify/dms/` → `~/.config/dms` (DMS settings, browser themes, plugin)
+- `dots/prismify/alacritty/` → `~/.config/alacritty` (terminal and DMS theme)
 - `dots/prismify/wallpapers/` → `~/.local/share/prismify/wallpapers`
 - `dots/prismify/bin/prismify-setup` → `~/.local/bin/prismify-setup`
 
-İlk Niri girişinden sonra bir kez çalıştırın:
+Run this once after the first Niri login:
 
 ```bash
 prismify-setup
 ```
 
-Bu komut `dms setup` ile DMS parçalarını üretir, `niri validate` çalıştırır,
-varsayılan duvar kağıdını (`prismify-3.png`) ayarlar, aynı görseli
-`~/.config/background` dosyasına yazar ve `dms restart` hatırlatır.
+This runs `dms setup` to generate DMS fragments, runs `niri validate`, sets the
+default wallpaper (`prismify-3.png`), writes the same image to
+`~/.config/background`, and reminds you to run `dms restart`.
 
-## Hibrit GPU
+## Hybrid GPU
 
-Offload modu (varsayılan): masaüstü iGPU üzerinde çalışır, NVIDIA dGPU yalnızca
-gerektiğinde uyanır. Ortam değişkenleri
-`~/.config/environment.d/90-prismify-gpu.conf` dosyasına yazılır ve Prismify
-kaldırılsa bile dots dosyalarından bağımsızdır.
+Offload mode (default): the desktop runs on the iGPU and the NVIDIA dGPU only
+wakes when needed. Environment variables are written to
+`~/.config/environment.d/90-prismify-gpu.conf` and remain independent of the
+dots files even if Prismify is uninstalled.
 
 ```bash
-game-run %command%          # Steam -> oyun özellikleri -> başlatma seçenekleri
+game-run %command%          # Steam -> game properties -> launch options
 game-run wine game.exe
 ```
 
-RTD3/power dosyaları:
+RTD3/power files:
 
 - `/etc/udev/rules.d/80-prismify-nvidia-pm.rules`
 - `/etc/modprobe.d/prismify-nvidia.conf`
 
-## Dizin yapısı
+## Directory layout
 
 ```text
 Prismify/
@@ -171,19 +172,19 @@ Prismify/
 └── .github/workflows/ci.yml
 ```
 
-Çalışma zamanı yolları:
+Runtime paths:
 
-| Yol | İçerik |
+| Path | Contents |
 |---|---|
-| `~/.config/prismify/settings.conf` | Ayarlar |
-| `~/.local/state/prismify/state.conf` | Kurulum durumu, preset, GPU modu |
-| `~/.local/state/prismify/owned.paths` | Prismify'a ait dosyalar |
-| `~/.local/state/prismify/owned.pkgs` | Kurulan paketler |
-| `~/.local/state/prismify/created.dirs` | Oluşturulan dizinler |
-| `~/.local/state/prismify/backups/` | Yedekler |
-| `~/.local/state/prismify/logs/` | Kurulum logları |
+| `~/.config/prismify/settings.conf` | Settings |
+| `~/.local/state/prismify/state.conf` | Install state, preset, GPU mode |
+| `~/.local/state/prismify/owned.paths` | Files owned by Prismify |
+| `~/.local/state/prismify/owned.pkgs` | Installed packages |
+| `~/.local/state/prismify/created.dirs` | Directories created by Prismify |
+| `~/.local/state/prismify/backups/` | Backups |
+| `~/.local/state/prismify/logs/` | Install logs |
 
-## Testler
+## Tests
 
 ```bash
 bash tests/smoke.sh
@@ -191,12 +192,12 @@ bash tests/ownership.sh
 bash tests/preset.sh
 ```
 
-Testler sistemde değişiklik yapmaz; izole `HOME`/`XDG_*` dizinleri kullanır.
+Tests do not modify the system; they use isolated `HOME`/`XDG_*` directories.
 
-## Lisans
+## License
 
-Bu proje **MIT License** altında lisanslanmıştır. Copyright (c) 2026 Stegizm.
+This project is licensed under the **MIT License**. Copyright (c) 2026 Stegizm.
 
-Çekirdek fikir ve bazı yardımcı katmanlar
-[DotsWithRice](https://github.com/Stegizm/DotsWithRice) projesinden
-uyarlanmıştır (aynı yazar, Stegizm).
+The core idea and some helper layers were adapted from the
+[DotsWithRice](https://github.com/Stegizm/DotsWithRice) project (same author,
+Stegizm).
