@@ -1,0 +1,9 @@
+{
+  "dankLauncherKeys": {
+    "enabled": true,
+    "noTrigger": true,
+    "providers": [
+      "niri"
+    ]
+  }
+}

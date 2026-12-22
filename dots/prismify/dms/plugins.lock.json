@@ -1,0 +1,10 @@
+{
+  "lockfileVersion": 1,
+  "plugins": {
+    "dankLauncherKeys": {
+      "repo": "https://github.com/duxlabs-dev/dux-plugins",
+      "path": "DankLauncherKeys",
+      "commit": "31a85c965a161059fa56ab22050a1ce4d9480100"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+name=Gaming
+description=Daily driver + full gaming stack (Steam, Wine, Mangohud, 32-bit)
+components=base gaming gaming-32
+multilib=yes

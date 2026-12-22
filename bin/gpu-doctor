@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Prismify - GPU diagnostics
+if command -v prismify >/dev/null 2>&1; then
+  exec prismify --gpu-doctor
+fi
+echo "The 'prismify' command was not found. Run: ./launcher.sh --install-tools" >&2
+exit 1

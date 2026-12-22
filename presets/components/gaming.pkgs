@@ -1,0 +1,5 @@
+# Full gaming stack (64-bit)
+official lutris mangohud goverlay gamescope winetricks protontricks
+official vulkan-icd-loader vulkan-tools giflib openal
+official gst-plugins-base-libs mpg123 alsa-plugins gnutls v4l-utils
+official libgpg-error sqlite ocl-icd libva gtk3 ttf-liberation

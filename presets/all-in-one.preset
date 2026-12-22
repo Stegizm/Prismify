@@ -1,0 +1,4 @@
+name=All-in-one
+description=Daily driver + full gaming stack + developer tools
+components=base gaming gaming-32 dev
+multilib=yes

@@ -1,0 +1,4 @@
+name=Daily driver
+description=Minimal + audio, network, Bluetooth, portals, fonts, terminal
+components=base
+multilib=no

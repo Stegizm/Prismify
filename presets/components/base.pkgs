@@ -1,0 +1,7 @@
+# Base desktop stack for Prismify (Niri)
+official pipewire pipewire-pulse pipewire-audio wireplumber
+official networkmanager bluez bluez-utils
+official xdg-desktop-portal xdg-desktop-portal-gnome xdg-desktop-portal-gtk
+official polkit polkit-gnome
+official noto-fonts noto-fonts-emoji ttf-dejavu ttf-liberation
+official alacritty

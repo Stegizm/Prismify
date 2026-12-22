@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Prismify first-run setup: generate DMS fragments and validate Niri.
+set -euo pipefail
+
+if [[ -z ${NIRI_SOCKET:-} ]]; then
+  echo "Run Prismify setup inside a Niri session (after logging in)." >&2
+  exit 1
+fi
+
+if ! command -v dms >/dev/null 2>&1; then
+  echo "Dux Shell (dms) is not installed." >&2
+  exit 1
+fi
+
+echo "Configuring Prismify / Dux Shell for Niri..."
+dms setup
+niri validate
+
+WALLPAPER_DIR="$HOME/.local/share/prismify/wallpapers"
+WALLPAPER="$WALLPAPER_DIR/prismify-3.png"
+if [[ -f $WALLPAPER ]]; then
+  cp -f "$WALLPAPER" "$HOME/.config/background"
+  dms ipc call wallpaper set "$WALLPAPER" >/dev/null 2>&1 || true
+fi
+
+echo "Prismify is ready. Restart the shell with: dms restart"

@@ -1,0 +1,4 @@
+name=Developer
+description=Daily driver + base-devel, git, neovim, tmux, CLI tools
+components=base dev
+multilib=no

@@ -1,0 +1,6 @@
+# Prismify runtime/editor artifacts
+*.log
+.DS_Store
+
+# Local reference copy (upstream DotsWithRice)
+DotsWithRice/

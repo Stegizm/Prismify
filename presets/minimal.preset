@@ -1,0 +1,4 @@
+name=Minimal
+description=Prismify + Niri + Dux Shell + portals (no extra packages)
+components=
+multilib=no
