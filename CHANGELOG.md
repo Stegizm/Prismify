@@ -14,4 +14,5 @@
 - `--status --json`, `--presets --json` ile Center hazırlığı
 - Sistemden alınan Niri/DMS/alacritty config'i, DankLauncherKeys plugin'i ve
   Prismify duvar kağıtları `dots/prismify/` altına eklendi
+- Lisans MIT olarak değiştirildi; README ekran görüntüsü güncellendi
 - Testler: smoke, ownership, preset; CI güncellendi

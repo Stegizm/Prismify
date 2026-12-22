@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Prismify first-run setup: generate DMS fragments and validate Niri.
 set -euo pipefail
 

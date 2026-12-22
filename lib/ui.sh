@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 # Prismify - pure bash / ANSI interface
 
 ui_clear() { [[ -t 1 ]] && printf '\033[H\033[2J'; }

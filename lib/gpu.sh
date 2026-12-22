@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 # Prismify - hybrid GPU management (Intel/AMD iGPU + NVIDIA dGPU)
 
 GPU_ENV_FILE=""   # set by gpu_init

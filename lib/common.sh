@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 # Prismify - common helpers (logging, sudo, dry-run, settings)
 
 : "${APP_NAME:=Prismify}"

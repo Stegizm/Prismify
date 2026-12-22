@@ -193,11 +193,10 @@ bash tests/preset.sh
 
 Testler sistemde değişiklik yapmaz; izole `HOME`/`XDG_*` dizinleri kullanır.
 
-## Lisans ve atıf
+## Lisans
 
-Bu proje **GNU General Public License v3.0 (GPL-3.0-or-later)** altında
-lisanslanmıştır.
+Bu proje **MIT License** altında lisanslanmıştır. Copyright (c) 2026 Stegizm.
 
 Çekirdek fikir ve bazı yardımcı katmanlar
 [DotsWithRice](https://github.com/Stegizm/DotsWithRice) projesinden
-(GPL-3.0-or-later, Copyright (C) 2026 Stegizm) uyarlanmıştır.
+uyarlanmıştır (aynı yazar, Stegizm).
