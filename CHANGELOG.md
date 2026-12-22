@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1
+
+- Sistemden alınan Niri/DMS/alacritty config'i, DankLauncherKeys plugin'i ve
+  Prismify duvar kağıtları `dots/prismify/` altına eklendi
+- Varsayılan duvar kağıdı `prismify-3.png`; `~/.config/background` da bu görselle güncelleniyor
+- Lisans MIT olarak değiştirildi; README ekran görüntüsü güncellendi
+
 ## 0.1.0
 
 - Prismify launcher iskeleti: Niri + Dux Shell tek ürün kurulumu
@@ -12,7 +19,4 @@
 - Hibrit GPU / RTD3 / `game-run` / `gpu-doctor` / `gpu-mode`
 - Niri/Dux uyumlu Components & QoL menüsü
 - `--status --json`, `--presets --json` ile Center hazırlığı
-- Sistemden alınan Niri/DMS/alacritty config'i, DankLauncherKeys plugin'i ve
-  Prismify duvar kağıtları `dots/prismify/` altına eklendi
-- Lisans MIT olarak değiştirildi; README ekran görüntüsü güncellendi
 - Testler: smoke, ownership, preset; CI güncellendi
